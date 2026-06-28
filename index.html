@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>J.P. Bergman | Lending, Wealth &amp; Investments — Melbourne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --navy:#07111d;
+  --navy2:#0d1e2e;
+  --navy3:#152636;
+  --steel:#2a4a66;
+  --mid:#6b7c8d;
+  --lgrey:#a8b5bf;
+  --rule:#d2d8de;
+  --offwhite:#f2f4f5;
+  --white:#ffffff;
+  --body:#2c3e4a;
+  --accent:#1e5b8a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter','Helvetica Neue',Arial,sans-serif;
+}
+body{font-family:var(--sans);font-size:16px;color:var(--body);background:var(--white);line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;color:var(--navy)}
+h1{font-size:clamp(2.8rem,5.5vw,5.5rem);letter-spacing:-0.01em}
+h2{font-size:clamp(1.9rem,3.5vw,2.9rem)}
+h3{font-size:clamp(1.3rem,2vw,1.8rem)}
+
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+
+/* ── NAV ─────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-inner{display:flex;align-items:stretch;height:64px;padding:0 3vw}
+.nav-logo{display:flex;align-items:center;padding-right:2.5rem;border-right:1px solid rgba(255,255,255,.08);flex-shrink:0;cursor:pointer}
+.nav-logo span{font-family:var(--serif);font-size:1.25rem;font-weight:400;color:#fff;letter-spacing:.04em}
+.nav-items{display:flex;align-items:stretch;list-style:none;flex:1;padding:0 .5rem}
+.nav-item{position:relative;display:flex;align-items:stretch}
+.nav-item>a,.nav-item>button{display:flex;align-items:center;gap:.3rem;padding:0 1.1rem;font-family:var(--sans);font-size:.68rem;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.68);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap}
+.nav-item>a:hover,.nav-item>button:hover{color:#fff;border-bottom-color:#fff}
+.nav-item>button .c{font-size:.5rem;opacity:.6;transition:transform .2s}
+.nav-item:hover>button .c{transform:rotate(180deg)}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:260px;background:#fff;border-top:3px solid var(--navy);box-shadow:0 8px 32px rgba(7,17,29,.18);z-index:1000}
+.nav-item:hover .drop{display:block}
+.di{display:block;border-bottom:1px solid var(--offwhite)}
+.di:last-child{border:none}
+.di a{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.4rem;transition:background .15s}
+.di a:hover{background:var(--offwhite)}
+.di-t{font-family:var(--sans);font-size:.73rem;font-weight:600;color:var(--navy)}
+.di-d{font-size:.68rem;color:var(--mid);line-height:1.35}
+.nav-right{display:flex;align-items:center;gap:1rem;margin-left:auto;padding-left:1.5rem;border-left:1px solid rgba(255,255,255,.08)}
+.nav-tel{font-family:var(--sans);font-size:.66rem;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.05em;cursor:pointer;transition:color .2s}
+.nav-tel:hover{color:#fff}
+.nav-enq{font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1.2rem;background:#fff;color:var(--navy);border:1px solid #fff;cursor:pointer;transition:background .2s,color .2s}
+.nav-enq:hover{background:transparent;color:#fff}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;margin-left:auto;align-self:center}
+.burger span{display:block;width:22px;height:1px;background:#fff;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mob-nav{display:none;position:fixed;inset:64px 0 0 0;background:var(--navy);z-index:800;overflow-y:auto;padding:1.5rem 5vw;flex-direction:column}
+.mob-nav.open{display:flex}
+.mob-s{font-family:var(--sans);font-size:.56rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:.8rem 0 .3rem;margin-top:.5rem}
+.mob-a{display:block;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem;color:rgba(255,255,255,.7);cursor:pointer;transition:color .2s}
+.mob-a:hover{color:#fff}
+
+/* ── BUTTONS ─────────────────────────── */
+.btn{display:inline-block;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.85rem 2rem;border:1px solid transparent;cursor:pointer;transition:background .22s,color .22s,border-color .22s}
+.btn-w{background:#fff;color:var(--navy);border-color:#fff}.btn-w:hover{background:transparent;color:#fff}
+.btn-ow{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn-ow:hover{border-color:#fff}
+.btn-n{background:var(--navy);color:#fff;border-color:var(--navy)}.btn-n:hover{background:var(--navy3)}
+.btn-on{background:transparent;color:var(--navy);border-color:var(--navy)}.btn-on:hover{background:var(--navy);color:#fff}
+
+/* ── HERO (full page hero) ───────────── */
+.hero{position:relative;display:flex;align-items:flex-end;overflow:hidden;margin-top:64px}
+.hero-full{height:90vh;min-height:580px}
+.hero-mid{height:52vh;min-height:380px}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(25%) brightness(.5);transform:scale(1.04);transition:transform 8s ease-out}
+.hero-bg.z{transform:scale(1)}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,17,29,.8) 0%,rgba(7,17,29,.45) 55%,rgba(7,17,29,.15) 100%)}
+.hero-c{position:relative;z-index:2;padding:7vh 8vw;width:100%}
+.hl{font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
+.hl::before{content:'';display:block;width:26px;height:1px;background:rgba(255,255,255,.3)}
+.ht{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,5.5rem);color:#fff;font-weight:300;line-height:1.06;letter-spacing:-.01em;margin-bottom:2.2rem}
+.ht em{font-style:italic}
+.hs{font-family:var(--sans);font-size:.88rem;font-weight:300;color:rgba(255,255,255,.68);max-width:50ch;line-height:1.8;margin-bottom:1.8rem}
+.ha{display:flex;gap:1rem;flex-wrap:wrap}
+.hlbl{font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:1rem}
+
+/* ── HOME HERO GRID ──────────────────── */
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:end;width:100%}
+.hright{padding-bottom:.5rem}
+.hdiv{width:1px;height:50px;background:rgba(255,255,255,.18);margin-bottom:1.8rem}
+.hright p{font-family:var(--sans);font-size:.86rem;font-weight:300;line-height:1.85;color:rgba(255,255,255,.62);max-width:40ch;margin-bottom:2.2rem}
+.hstats{display:flex;gap:2rem}
+.hsv{font-family:var(--serif);font-size:2.2rem;color:#fff;font-weight:300;display:block;line-height:1;margin-bottom:.22rem}
+.hsl{font-family:var(--sans);font-size:.58rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+
+/* ── BREADCRUMB ──────────────────────── */
+.bc{background:var(--navy);padding:.8rem 8vw;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.bc a,.bc span{font-family:var(--sans);font-size:.63rem;letter-spacing:.05em;color:rgba(255,255,255,.4);cursor:pointer}
+.bc a:hover{color:rgba(255,255,255,.75)}
+.bc .sep{color:rgba(255,255,255,.18)}
+.bc .cur{color:rgba(255,255,255,.7)}
+
+/* ── SECTIONS ────────────────────────── */
+.s{padding:7rem 8vw}
+.s-sm{padding:3.5rem 8vw}
+.s-wh{background:#fff}
+.s-lt{background:var(--offwhite)}
+.s-nv{background:var(--navy)}
+.s-nv2{background:var(--navy2)}
+.sh{margin-bottom:3.5rem}
+.lbl{font-family:var(--sans);font-size:.59rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:.85rem}
+.lbl-lt{color:rgba(255,255,255,.45)}
+
+/* ── STATS BAR ───────────────────────── */
+.sbar{background:var(--navy2);padding:3rem 8vw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.si{text-align:center}
+.si+.si{border-left:1px solid rgba(255,255,255,.08)}
+.sv{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:#fff;display:block;line-height:1;margin-bottom:.35rem}
+.sl{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+
+/* ── TWO COL ─────────────────────────── */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.tc-lg{gap:8rem}
+
+/* ── GRID 2 / 3 / 4 ─────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--rule)}
+
+/* ── CARD ────────────────────────────── */
+.card{background:#fff;padding:2.6rem}
+.card-lt{background:var(--offwhite);padding:2.6rem}
+.cn{font-family:var(--serif);font-size:3rem;color:rgba(13,30,46,.05);line-height:1;margin-bottom:.6rem}
+.ct{font-family:var(--serif);font-size:1.22rem;color:var(--navy);font-weight:400;margin-bottom:.65rem}
+.cb{font-family:var(--sans);font-size:.82rem;color:var(--mid);line-height:1.85}
+.card-lnk{font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-top:1.2rem;display:inline-block}
+.card:hover{background:var(--offwhite)}
+
+/* ── IMAGE PANEL ─────────────────────── */
+.ip{position:relative;min-height:480px;display:flex;align-items:center;overflow:hidden}
+.ip-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(25%) brightness(.42)}
+.ip-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,17,29,.88) 0%,rgba(7,17,29,.55) 55%,rgba(7,17,29,.1) 100%)}
+.ip-c{position:relative;z-index:2;padding:5rem 8vw;max-width:580px}
+.ip-c .lbl{color:rgba(255,255,255,.38);margin-bottom:.9rem}
+.ip-c h2{color:#fff;margin-bottom:1.1rem}
+.ip-c p{font-family:var(--sans);font-size:.86rem;font-weight:300;color:rgba(255,255,255,.62);line-height:1.85;margin-bottom:2.2rem;max-width:44ch}
+
+/* ── PULL QUOTE ──────────────────────── */
+.pq-s{background:var(--navy);padding:6rem 8vw;text-align:center}
+.pq{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.5rem);color:#fff;font-weight:300;font-style:italic;line-height:1.48;max-width:760px;margin:0 auto 1.3rem}
+.pa{font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+/* ── PROCESS STEPS ───────────────────── */
+.step-row{display:grid;grid-template-columns:52px 1fr;gap:1.2rem;padding:1.7rem 0;border-bottom:1px solid var(--rule)}
+.step-row:last-child{border:none}
+.sn{font-family:var(--serif);font-size:.82rem;color:var(--mid);padding-top:.1rem}
+.st{font-family:var(--serif);font-size:1.08rem;color:var(--navy);margin-bottom:.35rem;font-weight:400}
+.sb{font-size:.83rem;color:var(--mid);line-height:1.85}
+
+/* ── SERVICE PAGE PILLARS ────────────── */
+.pil{border-top:3px solid var(--navy);padding:2rem 0 0}
+.pil h3{font-size:1.3rem;margin-bottom:.7rem}
+.pil p{font-size:.85rem;color:var(--mid);line-height:1.9}
+
+/* ── CONTACT FORM ────────────────────── */
+.fg{display:flex;flex-direction:column;gap:.42rem}
+.fg label{font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.fg input,.fg select,.fg textarea{font-family:var(--sans);font-size:.87rem;color:var(--body);background:#fff;border:1px solid var(--rule);padding:.78rem 1rem;outline:none;transition:border-color .2s;appearance:none;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:118px}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b7c8d'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.4rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.disc{font-family:var(--sans);font-size:.68rem;color:var(--lgrey);line-height:1.7;margin-top:.5rem}
+
+/* ── FOOTER ──────────────────────────── */
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06)}
+.ft-main{padding:4.5rem 8vw 3.5rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.fbn{font-family:var(--serif);font-size:1.3rem;color:#fff;font-weight:300;display:block;margin-bottom:1.1rem}
+.ft-brand p{font-family:var(--sans);font-size:.78rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.85;max-width:34ch}
+.fc h5{font-family:var(--sans);font-size:.57rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:1.4rem}
+.fc ul{list-style:none}
+.fc li{margin-bottom:.8rem}
+.fc a,.fc span{font-family:var(--sans);font-size:.78rem;color:rgba(255,255,255,.38);cursor:pointer;transition:color .2s}
+.fc a:hover,.fc span:hover{color:rgba(255,255,255,.8)}
+.ft-bot{padding:1.6rem 8vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem}
+.ft-bot p,.fl a{font-family:var(--sans);font-size:.63rem;color:rgba(255,255,255,.2);letter-spacing:.04em}
+.fl{display:flex;gap:1.8rem}
+.fl a{cursor:pointer;transition:color .2s}
+.fl a:hover{color:rgba(255,255,255,.5)}
+
+/* ── REVEAL ──────────────────────────── */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+.r2{transition-delay:.12s}.r3{transition-delay:.22s}.r4{transition-delay:.32s}
+
+/* ── RESPONSIVE ──────────────────────── */
+@media(max-width:960px){
+  .nav-items,.nav-right{display:none}
+  .burger{display:flex}
+  .hgrid{grid-template-columns:1fr}
+  .hright{display:none}
+  .tc{grid-template-columns:1fr;gap:3rem}
+  .tc-lg{gap:3rem}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .sbar{grid-template-columns:1fr 1fr}
+  .si+.si:nth-child(odd){border-left:none}
+  .ft-main{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:620px){
+  .s{padding:4.5rem 5vw}
+  .hero-full{height:86vh}
+  .fgrid{grid-template-columns:1fr}
+  .ft-main{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;text-align:center}
+  .ip{min-height:380px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="go('home')"><span>J.P. Bergman</span></div>
+    <ul class="nav-items">
+      <li class="nav-item"><a onclick="go('home')">Home</a></li>
+      <li class="nav-item">
+        <button>Services <span class="c">▾</span></button>
+        <div class="drop">
+          <div class="di"><a onclick="go('mortgages')"><span class="di-t">Mortgage Broking</span><span class="di-d">Home, investment &amp; refinancing</span></a></div>
+          <div class="di"><a onclick="go('lending')"><span class="di-t">Private Lending</span><span class="di-d">Bridging, development &amp; commercial</span></a></div>
+          <div class="di"><a onclick="go('wealth')"><span class="di-t">Wealth Management</span><span class="di-d">Strategy, super &amp; financial planning</span></a></div>
+          <div class="di"><a onclick="go('investing')"><span class="di-t">Investment Strategy</span><span class="di-d">Portfolios, equities &amp; capital growth</span></a></div>
+        </div>
+      </li>
+      <li class="nav-item"><a onclick="go('about')">About</a></li>
+      <li class="nav-item"><a onclick="go('contact')">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-tel">+61 (0) 000 000 000</span>
+      <button class="nav-enq" onclick="go('contact')">Enquire Now</button>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <span class="mob-s">Services</span>
+  <span class="mob-a" onclick="go('mortgages')">Mortgage Broking</span>
+  <span class="mob-a" onclick="go('lending')">Private Lending</span>
+  <span class="mob-a" onclick="go('wealth')">Wealth Management</span>
+  <span class="mob-a" onclick="go('investing')">Investment Strategy</span>
+  <span class="mob-s">Company</span>
+  <span class="mob-a" onclick="go('about')">About</span>
+  <span class="mob-a" onclick="go('contact')">Contact</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-home" class="page active">
+
+  <div class="hero hero-full">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c">
+      <div class="hgrid">
+        <div>
+          <div class="hl">Melbourne, Australia &nbsp;·&nbsp; Est. 2010</div>
+          <h1 class="ht">Strategic finance<br>for <em>enduring</em><br>prosperity.</h1>
+          <div class="ha">
+            <button class="btn btn-w" onclick="go('about')">About Us</button>
+            <button class="btn btn-ow" onclick="go('contact')">Book a Consultation</button>
+          </div>
+        </div>
+        <div class="hright">
+          <div class="hdiv"></div>
+          <p>J.P. Bergman is a Melbourne-based financial services practice. We provide expert counsel in mortgage broking, private lending, wealth management and investment strategy — for individuals, families and businesses who take their financial future seriously.</p>
+          <div class="hstats">
+            <div><span class="hsv">$200M+</span><span class="hsl">Loans Settled</span></div>
+            <div><span class="hsv">15+</span><span class="hsl">Years</span></div>
+            <div><span class="hsv">400+</span><span class="hsl">Clients</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sbar">
+    <div class="si"><span class="sv" data-count="200">200</span><span class="sl">Million in Loans</span></div>
+    <div class="si"><span class="sv" data-count="15">15</span><span class="sl">Years in Practice</span></div>
+    <div class="si"><span class="sv" data-count="400">400</span><span class="sl">Clients Served</span></div>
+    <div class="si"><span class="sv" data-count="30">30</span><span class="sl">Lender Partners</span></div>
+  </div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Our Practice</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">Finance practised with<br>purpose and precision.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">The finest financial advice has always operated on the same principles — honesty, expertise, and an unwavering commitment to the client's best interest. At J.P. Bergman, we hold that standard as non-negotiable.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">Based in Melbourne, we work with individuals, families and businesses at every stage of their financial journey — from first home buyers navigating the lending market to established investors managing significant wealth.</p>
+        <button class="btn btn-on rv r4" onclick="go('about')">Learn About Us</button>
+      </div>
+      <div class="rv r2">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=80" alt="Melbourne CBD" style="width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(15%)"/>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">What We Do</span><h2>Our services.</h2></div>
+    <div class="g2">
+      <div class="card rv" style="cursor:pointer" onclick="go('mortgages')">
+        <div class="cn">01</div><h3 class="ct">Mortgage Broking</h3>
+        <p class="cb">Access to over 30 lenders. Tailored loans for owner-occupiers, investors and those refinancing for a better result.</p>
+        <span class="card-lnk">Learn More →</span>
+      </div>
+      <div class="card rv r2" style="cursor:pointer" onclick="go('lending')">
+        <div class="cn">02</div><h3 class="ct">Private Lending</h3>
+        <p class="cb">Bespoke credit solutions when traditional finance is too slow or too rigid — bridging, development and commercial.</p>
+        <span class="card-lnk">Learn More →</span>
+      </div>
+      <div class="card rv r3" style="cursor:pointer" onclick="go('wealth')">
+        <div class="cn">03</div><h3 class="ct">Wealth Management</h3>
+        <p class="cb">Holistic financial strategy — retirement planning, superannuation, tax-effective structuring and asset protection.</p>
+        <span class="card-lnk">Learn More →</span>
+      </div>
+      <div class="card rv r4" style="cursor:pointer" onclick="go('investing')">
+        <div class="cn">04</div><h3 class="ct">Investment Strategy</h3>
+        <p class="cb">Research-driven portfolio construction. Equities, managed funds and alternatives aligned to your goals and risk profile.</p>
+        <span class="card-lnk">Learn More →</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv">
+      <span class="lbl">Melbourne, Victoria</span>
+      <h2>Local knowledge.<br>National reach.</h2>
+      <p>Established in Melbourne and embedded in the Victorian financial community — we bring genuine local market intelligence backed by relationships with lenders and institutions across Australia.</p>
+      <button class="btn btn-w" onclick="go('about')">About J.P. Bergman</button>
+    </div>
+  </div>
+
+  <div class="pq-s"><p class="pq rv">"The right financial decision, made with clarity and conviction, changes the course of a life."</p><span class="pa rv r2">— J.P. Bergman</span></div>
+
+  <section class="s s-wh">
+    <div class="sh rv"><span class="lbl">How We Work</span><h2>A deliberate process.</h2></div>
+    <div class="g4">
+      <div class="card rv"><div class="cn">I.</div><h3 class="ct">Understand</h3><p class="cb">We begin by listening. Your position, goals and what matters most forms the foundation of every recommendation we make.</p></div>
+      <div class="card rv r2"><div class="cn">II.</div><h3 class="ct">Advise</h3><p class="cb">Honest, considered advice — not a product recommendation dressed as strategy. We assess your options and tell you plainly what we would do.</p></div>
+      <div class="card rv r3"><div class="cn">III.</div><h3 class="ct">Execute</h3><p class="cb">We move on your behalf with care and conviction — navigating lenders, institutions and markets to deliver the outcome promised.</p></div>
+      <div class="card rv r4"><div class="cn">IV.</div><h3 class="ct">Endure</h3><p class="cb">We remain with you as circumstances evolve — reviewing, adjusting and ensuring your strategy continues to serve you over time.</p></div>
+    </div>
+  </section>
+
+  <section class="s s-nv2" style="text-align:center">
+    <span class="lbl lbl-lt rv" style="display:block;margin-bottom:1.1rem">Take the Next Step</span>
+    <h2 class="rv r2" style="color:#fff;max-width:520px;margin:0 auto 1.1rem">Your financial future deserves deliberate counsel.</h2>
+    <p class="rv r3" style="font-size:.86rem;color:rgba(255,255,255,.5);max-width:44ch;margin:0 auto 2.8rem;line-height:1.85">Whether you are ready to act or simply wish to understand your options — the right conversation starts here.</p>
+    <div class="rv r4" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-w" onclick="go('contact')">Book a Consultation</button>
+      <button class="btn btn-ow" onclick="go('mortgages')">Explore Services</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li><li><a>Privacy Policy</a></li><li><a>Financial Services Guide</a></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>enquiries@jpbergman.com.au</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd. All rights reserved. ABN: XX XXX XXX XXX</p><div class="fl"><a>Privacy Policy</a><a>Terms of Use</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: MORTGAGES
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-mortgages" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">Services</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">Mortgage Broking</h1><p class="hs">Access to over 30 lenders. The right loan, on the right terms — secured with experience and precision.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span>Services</span><span class="sep">/</span><span class="cur">Mortgage Broking</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Home &amp; Investment Finance</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">Navigating the lending<br>market on your behalf.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">The Australian lending market is vast, complex and constantly shifting. Hundreds of lenders, thousands of products, and conditions that change with every rate cycle — navigating it alone puts most borrowers at a disadvantage before they have even begun.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">Drawing on a panel of over thirty lenders — the major banks, second-tier institutions, specialist non-bank lenders and private credit providers — we identify the product most suited to your circumstances, negotiate the terms, and manage the process from application through to settlement.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">We do not favour any single institution. Every recommendation we make is driven by one consideration: what is the best outcome for you.</p>
+        <button class="btn btn-n rv r4" onclick="go('contact')">Begin the Conversation</button>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1570129477492-45c003dc5dfc?w=900&auto=format&fit=crop&q=80" alt="Melbourne property" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(18%)"/></div>
+    </div>
+  </section>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Areas of Expertise</span><h2>What we cover.</h2></div>
+    <div class="g3">
+      <div class="card rv"><h3 class="ct">Owner-Occupier Finance</h3><p class="cb">Whether purchasing your first home or your fourth, we secure the right loan at the most competitive terms — with a structure that reflects your long-term ownership goals.</p></div>
+      <div class="card rv r2"><h3 class="ct">Investment Property</h3><p class="cb">Property investment requires different structuring than owner-occupation. We maximise borrowing capacity, optimise tax position and build a lending structure that supports portfolio growth.</p></div>
+      <div class="card rv r3"><h3 class="ct">Refinancing</h3><p class="cb">Many borrowers are paying more than they should. A refinance at the right time, to the right product, can deliver significant savings — or unlock equity to put to productive use.</p></div>
+      <div class="card rv"><h3 class="ct">Construction &amp; Land</h3><p class="cb">Construction loans require careful management. We structure progress payment facilities and work with you and your builder to keep the process moving without unnecessary delays.</p></div>
+      <div class="card rv r2"><h3 class="ct">SMSF Lending</h3><p class="cb">Borrowing inside a Self-Managed Super Fund carries specific compliance requirements. We have the expertise to navigate this space and access lenders who understand it.</p></div>
+      <div class="card rv r3"><h3 class="ct">Debt Consolidation</h3><p class="cb">Consolidating existing debt into a better-structured facility can reduce your total interest burden. We assess whether consolidation genuinely serves your interests before recommending it.</p></div>
+    </div>
+  </section>
+
+  <section class="s s-wh">
+    <div class="tc">
+      <div>
+        <span class="lbl rv">Our Process</span>
+        <h2 class="rv r2" style="margin-bottom:1.8rem">How we secure your loan.</h2>
+        <div style="border-top:1px solid var(--rule)">
+          <div class="step-row rv"><span class="sn">01</span><div><p class="st">Discovery</p><p class="sb">We understand your goals, financial position and timeline — identifying the most appropriate lending options from the outset.</p></div></div>
+          <div class="step-row rv r2"><span class="sn">02</span><div><p class="st">Research &amp; Recommendation</p><p class="sb">We search the market across our full lender panel and present a clear recommendation — along with the reasoning behind it.</p></div></div>
+          <div class="step-row rv r3"><span class="sn">03</span><div><p class="st">Application &amp; Submission</p><p class="sb">We prepare and lodge your application, liaising directly with the lender to resolve queries and maximise approval prospects.</p></div></div>
+          <div class="step-row rv r4"><span class="sn">04</span><div><p class="st">Settlement &amp; Beyond</p><p class="sb">We manage the settlement process and remain available after — reviewing your loan periodically as conditions change.</p></div></div>
+        </div>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=80" alt="Melbourne finance district" style="width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(22%)"/></div>
+    </div>
+  </section>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1529400971008-f566de0e6dfc?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Ready to Begin?</span><h2>Your next property starts with the right conversation.</h2><p>Whether you are purchasing, refinancing or investing — speak with us. All initial consultations are obligation-free.</p><button class="btn btn-w" onclick="go('contact')">Enquire Now</button></div>
+  </div>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Also at J.P. Bergman</span><h2>Our other services.</h2></div>
+    <div class="g3">
+      <div class="card rv" style="cursor:pointer" onclick="go('lending')"><h3 class="ct">Private Lending</h3><p class="cb">Bespoke credit solutions when conventional finance can't move fast enough.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r2" style="cursor:pointer" onclick="go('wealth')"><h3 class="ct">Wealth Management</h3><p class="cb">A holistic strategy for growing, protecting and preserving your wealth.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r3" style="cursor:pointer" onclick="go('investing')"><h3 class="ct">Investment Strategy</h3><p class="cb">Research-driven portfolios built around your risk profile and long-term goals.</p><span class="card-lnk">Learn More →</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li><li><a>Privacy Policy</a></li><li><a>FSG</a></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>enquiries@jpbergman.com.au</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd. All rights reserved.</p><div class="fl"><a>Privacy</a><a>Terms</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: LENDING
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-lending" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">Services</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">Private Lending</h1><p class="hs">Bespoke credit solutions for when conventional finance is too slow, too rigid, or simply unavailable.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span>Services</span><span class="sep">/</span><span class="cur">Private Lending</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Bespoke Credit Solutions</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">When conventional lending<br>isn't enough.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">Traditional institutions are bound by process. Their credit policies, internal timelines and risk appetite do not accommodate every legitimate opportunity — and in a market where timing is everything, that rigidity has a cost.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">Private lending provides a different path — one defined by structure, speed and flexibility. We work with a select network of private lenders and non-bank credit providers to facilitate funding solutions tailored to the genuine merits of your position, not the constraints of a bank's policy manual.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">Our clients include property developers requiring construction finance, investors bridging between transactions, business owners accessing working capital and high-net-worth individuals with complex borrowing requirements.</p>
+        <button class="btn btn-n rv r4" onclick="go('contact')">Discuss Your Requirements</button>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&auto=format&fit=crop&q=80" alt="Melbourne CBD" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(18%)"/></div>
+    </div>
+  </section>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Lending Solutions</span><h2>What we arrange.</h2></div>
+    <div class="g3">
+      <div class="card rv"><h3 class="ct">Bridging Finance</h3><p class="cb">Short-term funding bridging the gap between buying and selling, or between development stages. Fast approval, flexible terms, structured around your timeline.</p></div>
+      <div class="card rv r2"><h3 class="ct">Development Finance</h3><p class="cb">Construction and development funding for residential, mixed-use and commercial projects. We work with lenders who understand feasibility and project risk — not just serviceability.</p></div>
+      <div class="card rv r3"><h3 class="ct">Caveat &amp; Second Mortgage</h3><p class="cb">Fast-access funding secured against existing property equity. Suitable for urgent capital requirements where conventional approval timelines are not viable.</p></div>
+      <div class="card rv"><h3 class="ct">Commercial Lending</h3><p class="cb">Business finance, commercial property acquisition and working capital solutions structured around your operational realities — not a standardised product.</p></div>
+      <div class="card rv r2"><h3 class="ct">Non-Conforming Loans</h3><p class="cb">For borrowers who don't fit traditional criteria — self-employed individuals, complex income structures, or recent credit issues — we access specialist lenders who assess the full picture.</p></div>
+      <div class="card rv r3"><h3 class="ct">HNW Structuring</h3><p class="cb">Complex borrowing arrangements for clients with significant assets, multiple entities or sophisticated investment structures. Discretion and precision are paramount.</p></div>
+    </div>
+  </section>
+
+  <div class="pq-s"><p class="pq rv">"Private lending is not a last resort — it is the right tool for the right situation, applied by those who understand it."</p><span class="pa rv r2">— J.P. Bergman</span></div>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Ready to Move?</span><h2>Speed and structure, when you need them most.</h2><p>If you have a time-sensitive opportunity or a borrowing requirement that conventional lenders cannot accommodate, speak with us.</p><button class="btn btn-w" onclick="go('contact')">Enquire Now</button></div>
+  </div>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Also at J.P. Bergman</span><h2>Our other services.</h2></div>
+    <div class="g3">
+      <div class="card rv" style="cursor:pointer" onclick="go('mortgages')"><h3 class="ct">Mortgage Broking</h3><p class="cb">Access to 30+ lenders for home, investment and refinance loans.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r2" style="cursor:pointer" onclick="go('wealth')"><h3 class="ct">Wealth Management</h3><p class="cb">A holistic strategy for growing, protecting and preserving your wealth.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r3" style="cursor:pointer" onclick="go('investing')"><h3 class="ct">Investment Strategy</h3><p class="cb">Research-driven portfolios aligned to your goals and risk tolerance.</p><span class="card-lnk">Learn More →</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd.</p><div class="fl"><a>Privacy</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: WEALTH
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-wealth" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">Services</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">Wealth Management</h1><p class="hs">A holistic strategy for growing, protecting and preserving the wealth you have worked to build — across every stage of life.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span>Services</span><span class="sep">/</span><span class="cur">Wealth Management</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Wealth &amp; Financial Strategy</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">Genuine wealth management<br>is a discipline, not a product.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">Preserving and growing wealth requires more than a savings plan or a standard superannuation account. It requires a clear strategy — one that accounts for your income, your assets, your obligations, your tax position and the life you intend to live.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">We take a genuinely holistic view of your financial position — examining everything — and build a strategy that works in concert across every dimension of your financial life.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">We do not sell products. We provide advice. The distinction matters — because our recommendations are made in your interest, not in the interest of a commission structure or a product shelf.</p>
+        <button class="btn btn-n rv r4" onclick="go('contact')">Begin the Conversation</button>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&auto=format&fit=crop&q=80" alt="J.P. Bergman adviser" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(18%)"/></div>
+    </div>
+  </section>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Our Approach</span><h2>What wealth management<br>looks like with us.</h2></div>
+    <div class="g3">
+      <div class="card rv"><h3 class="ct">Financial Planning</h3><p class="cb">A comprehensive financial plan is the foundation of everything. We map your current position against your long-term goals and build a clear, actionable strategy — reviewing it regularly as life evolves.</p></div>
+      <div class="card rv r2"><h3 class="ct">Superannuation Strategy</h3><p class="cb">Your superannuation is likely your largest long-term asset. We review fund selection, contribution strategies, investment options and transition-to-retirement planning to ensure it works as hard as possible.</p></div>
+      <div class="card rv r3"><h3 class="ct">Retirement Planning</h3><p class="cb">Retirement requires careful preparation. We build income strategies, cashflow projections and drawdown plans that give you the confidence to retire on your terms, when you choose.</p></div>
+      <div class="card rv"><h3 class="ct">Tax-Effective Structuring</h3><p class="cb">The structure through which you hold and manage your assets has a direct impact on your tax position. We work with your accountant to ensure your affairs are arranged as efficiently as possible.</p></div>
+      <div class="card rv r2"><h3 class="ct">Asset Protection</h3><p class="cb">Wealth built over a lifetime can be vulnerable to events that are difficult to predict. We review your exposure and put structures in place — trusts, insurances and legal arrangements — that protect what matters.</p></div>
+      <div class="card rv r3"><h3 class="ct">Estate &amp; Succession</h3><p class="cb">Ensuring your wealth passes to the right people, in the right way requires deliberate planning. We coordinate with estate planning specialists to make certain your wishes are reflected in a robust structure.</p></div>
+    </div>
+  </section>
+
+  <div class="pq-s"><p class="pq rv">"Wealth management is not about managing money — it is about managing the life that money makes possible."</p><span class="pa rv r2">— J.P. Bergman</span></div>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Start Planning</span><h2>Your strategy begins with a conversation.</h2><p>All initial consultations are obligation-free. We welcome enquiries at any stage of your financial journey.</p><button class="btn btn-w" onclick="go('contact')">Book a Consultation</button></div>
+  </div>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Also at J.P. Bergman</span><h2>Our other services.</h2></div>
+    <div class="g3">
+      <div class="card rv" style="cursor:pointer" onclick="go('mortgages')"><h3 class="ct">Mortgage Broking</h3><p class="cb">Access to 30+ lenders for home, investment and refinance loans.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r2" style="cursor:pointer" onclick="go('lending')"><h3 class="ct">Private Lending</h3><p class="cb">Bespoke credit when conventional finance can't move fast enough.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r3" style="cursor:pointer" onclick="go('investing')"><h3 class="ct">Investment Strategy</h3><p class="cb">Research-driven portfolios aligned to your goals and risk tolerance.</p><span class="card-lnk">Learn More →</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd.</p><div class="fl"><a>Privacy</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: INVESTING
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-investing" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">Services</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">Investment Strategy</h1><p class="hs">Research-driven portfolio construction aligned to your risk profile, income needs and long-term financial objectives.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span>Services</span><span class="sep">/</span><span class="cur">Investment Strategy</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Portfolio &amp; Capital Growth</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">Intelligent investing is<br>not about timing the market.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">It is about understanding your objectives, managing your risk, and remaining disciplined when others are not. The investors who build genuine, lasting wealth are rarely those who moved fastest — they are those who moved most deliberately.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">We construct and manage investment strategies grounded in genuine research — not product shelf incentives, not short-term market sentiment. Every portfolio we build begins with a thorough understanding of your risk tolerance, income requirements, time horizon and long-term goals.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">We monitor, review and adjust your position with the same rigour we apply to every aspect of your financial life — and we communicate clearly, without jargon, at every step.</p>
+        <button class="btn btn-n rv r4" onclick="go('contact')">Begin the Conversation</button>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&auto=format&fit=crop&q=80" alt="Investment strategy" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(18%)"/></div>
+    </div>
+  </section>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Investment Solutions</span><h2>What we invest in.</h2></div>
+    <div class="g3">
+      <div class="card rv"><h3 class="ct">Diversified Portfolios</h3><p class="cb">A carefully constructed blend of asset classes — equities, fixed income, property and cash — calibrated to your risk profile and reviewed regularly to ensure it remains appropriate as conditions change.</p></div>
+      <div class="card rv r2"><h3 class="ct">Direct Equities</h3><p class="cb">For clients who prefer direct share ownership, we identify quality companies at appropriate valuations and build conviction-based positions — holding for the long term and managing through volatility with discipline.</p></div>
+      <div class="card rv r3"><h3 class="ct">Managed Funds &amp; ETFs</h3><p class="cb">Access to a curated selection of institutional-grade managed funds and exchange-traded products. We select for quality, cost efficiency and alignment with your strategy — not manager relationships or shelf fees.</p></div>
+      <div class="card rv"><h3 class="ct">Fixed Income &amp; Bonds</h3><p class="cb">For income-focused investors seeking capital stability, fixed income solutions provide reliable yield with reduced exposure to equity market volatility.</p></div>
+      <div class="card rv r2"><h3 class="ct">Alternative Assets</h3><p class="cb">Infrastructure, private equity, unlisted property and other alternatives offer diversification benefits and return profiles unavailable in listed markets. We provide access where the risk-return case is sound.</p></div>
+      <div class="card rv r3"><h3 class="ct">SMSF Investment Advice</h3><p class="cb">Self-Managed Super Funds require an investment strategy meeting both your retirement objectives and the SIS Act's sole purpose test. We provide compliant, considered advice tailored to the SMSF structure.</p></div>
+    </div>
+  </section>
+
+  <div class="pq-s"><p class="pq rv">"Sound investment strategy does not come from chasing markets — it comes from understanding them, and having the discipline to stay the course."</p><span class="pa rv r2">— J.P. Bergman</span></div>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Start Investing Deliberately</span><h2>Your portfolio begins with a clear strategy.</h2><p>If you are ready to invest with purpose and precision, speak with us. Initial consultations are obligation-free.</p><button class="btn btn-w" onclick="go('contact')">Enquire Now</button></div>
+  </div>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Also at J.P. Bergman</span><h2>Our other services.</h2></div>
+    <div class="g3">
+      <div class="card rv" style="cursor:pointer" onclick="go('mortgages')"><h3 class="ct">Mortgage Broking</h3><p class="cb">Access to 30+ lenders for home, investment and refinance loans.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r2" style="cursor:pointer" onclick="go('lending')"><h3 class="ct">Private Lending</h3><p class="cb">Bespoke credit when conventional finance can't move fast enough.</p><span class="card-lnk">Learn More →</span></div>
+      <div class="card rv r3" style="cursor:pointer" onclick="go('wealth')"><h3 class="ct">Wealth Management</h3><p class="cb">Holistic financial strategy for growing and protecting what matters.</p><span class="card-lnk">Learn More →</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd.</p><div class="fl"><a>Privacy</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: ABOUT
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-about" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">About Us</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">J.P. Bergman</h1><p class="hs">A Melbourne-based financial services practice built on independence, integrity and a genuine commitment to our clients' long-term interests.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span class="cur">About</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg">
+      <div>
+        <span class="lbl rv">Our Practice</span>
+        <h2 class="rv r2" style="margin-bottom:1.4rem">Finance practised<br>as it ought to be.</h2>
+        <p class="rv r3" style="font-size:1.03rem;color:#4a5a68;line-height:1.85;margin-bottom:1.3rem">J.P. Bergman was founded on a straightforward conviction: that every individual and family deserves access to the same quality of financial advice once reserved for institutions and the privileged few.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">Based in Melbourne, we are a privately held practice with no institutional allegiances and no product obligations. Our advice is independent, our fees are transparent, and our focus is singular — the long-term financial wellbeing of our clients.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:1.2rem">Over more than fifteen years in practice, we have served clients across Victoria and throughout Australia — from first home buyers and young professionals building their financial foundations to established investors managing significant and complex wealth.</p>
+        <p class="rv r3" style="font-size:.88rem;color:var(--mid);line-height:1.9;margin-bottom:2.4rem">What has not changed across that time is our approach: listen carefully, advise honestly, execute with precision, and remain with our clients through every stage of their financial journey.</p>
+        <button class="btn btn-n rv r4" onclick="go('contact')">Get in Touch</button>
+      </div>
+      <div class="rv r2"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&auto=format&fit=crop&q=80" alt="J.P. Bergman principal" style="width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(15%)"/></div>
+    </div>
+  </section>
+
+  <div class="sbar">
+    <div class="si"><span class="sv" data-count="15">15</span><span class="sl">Years in Practice</span></div>
+    <div class="si"><span class="sv" data-count="200">200</span><span class="sl">Million in Loans</span></div>
+    <div class="si"><span class="sv" data-count="400">400</span><span class="sl">Clients Served</span></div>
+    <div class="si"><span class="sv" data-count="30">30</span><span class="sl">Lender Partners</span></div>
+  </div>
+
+  <section class="s s-lt">
+    <div class="sh rv"><span class="lbl">Our Values</span><h2>The principles that define our practice.</h2></div>
+    <div class="g3">
+      <div class="card rv pil"><h3>Independence</h3><p style="font-size:.85rem;color:var(--mid);line-height:1.9;margin-top:.7rem">We carry no institutional allegiances and no product quotas. Our recommendations are driven entirely by what is right for the client — selected from the full breadth of the market. You will never receive advice shaped by a commission structure you are unaware of.</p></div>
+      <div class="card rv r2 pil"><h3>Integrity</h3><p style="font-size:.85rem;color:var(--mid);line-height:1.9;margin-top:.7rem">We say what we mean, and we mean what we say. Our fees are disclosed, our conflicts are declared, and our advice is given with the same candour we would apply to our own affairs. That is the only basis on which a long-term relationship of genuine value can be built.</p></div>
+      <div class="card rv r3 pil"><h3>Intelligence</h3><p style="font-size:.85rem;color:var(--mid);line-height:1.9;margin-top:.7rem">Markets move, legislation changes and lender appetites shift. We invest continuously in our knowledge of current conditions — so that our clients always benefit from advice that is current, accurate and grounded in genuine expertise.</p></div>
+    </div>
+  </section>
+
+  <div class="ip">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1529400971008-f566de0e6dfc?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Melbourne, Victoria</span><h2>Rooted in Melbourne.<br>Trusted across Australia.</h2><p>We have been part of the Melbourne financial community for over fifteen years. That history and those relationships are a genuine advantage for our clients.</p></div>
+  </div>
+
+  <section class="s s-nv2" style="text-align:center">
+    <span class="lbl lbl-lt rv" style="display:block;margin-bottom:1.1rem">Work With Us</span>
+    <h2 class="rv r2" style="color:#fff;max-width:500px;margin:0 auto 1.1rem">Ready to begin the conversation?</h2>
+    <p class="rv r3" style="font-size:.86rem;color:rgba(255,255,255,.5);max-width:44ch;margin:0 auto 2.8rem;line-height:1.85">All initial consultations are obligation-free. We welcome enquiries from individuals, families and businesses at any stage of their financial journey.</p>
+    <div class="rv r4" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-w" onclick="go('contact')">Book a Consultation</button>
+      <button class="btn btn-ow" onclick="go('mortgages')">View Our Services</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd.</p><div class="fl"><a>Privacy</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PAGE: CONTACT
+═══════════════════════════════════════════════════════════════ -->
+<div id="pg-contact" class="page">
+  <div class="hero hero-mid">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1529400971008-f566de0e6dfc?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-c"><div class="hlbl">Get in Touch</div><h1 class="ht" style="font-size:clamp(2.5rem,4.5vw,4rem);margin-bottom:1.2rem">Let us begin<br>the conversation.</h1><p class="hs">All initial consultations are obligation-free. We welcome enquiries from individuals, families and businesses at any stage of their financial journey.</p></div>
+  </div>
+  <div class="bc"><a onclick="go('home')">Home</a><span class="sep">/</span><span class="cur">Contact</span></div>
+
+  <section class="s s-wh">
+    <div class="tc tc-lg" style="align-items:start">
+      <div>
+        <span class="lbl rv" style="margin-bottom:1rem">Our Office</span>
+        <h2 class="rv r2" style="margin-bottom:2rem">J.P. Bergman<br>Melbourne</h2>
+        <div style="display:flex;flex-direction:column;gap:2rem;margin-bottom:3rem">
+          <div class="rv r3"><p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.35rem">Telephone</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy)">+61 (0) 000 000 000</p></div>
+          <div class="rv r3"><p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.35rem">Email</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--navy)">enquiries@jpbergman.com.au</p></div>
+          <div class="rv r3"><p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.35rem">Location</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy)">Melbourne CBD, Victoria</p><p style="font-size:.8rem;color:var(--mid);margin-top:.25rem">Address available upon appointment</p></div>
+          <div class="rv r3"><p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:.35rem">Hours</p><p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy)">Mon – Fri &nbsp;9:00 am – 5:30 pm</p></div>
+        </div>
+        <div class="rv r4" style="border-top:1px solid var(--rule);padding-top:1.8rem">
+          <p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:1.1rem">I am interested in…</p>
+          <div style="border:1px solid var(--rule)">
+            <div onclick="go('mortgages')" style="display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--rule);font-size:.77rem;color:var(--body);cursor:pointer;transition:background .15s" onmouseover="this.style.background=getComputedStyle(document.documentElement).getPropertyValue('--offwhite')" onmouseout="this.style.background='transparent'">Mortgage Broking <span style="color:var(--mid)">→</span></div>
+            <div onclick="go('lending')"   style="display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--rule);font-size:.77rem;color:var(--body);cursor:pointer;transition:background .15s" onmouseover="this.style.background=getComputedStyle(document.documentElement).getPropertyValue('--offwhite')" onmouseout="this.style.background='transparent'">Private Lending <span style="color:var(--mid)">→</span></div>
+            <div onclick="go('wealth')"    style="display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-bottom:1px solid var(--rule);font-size:.77rem;color:var(--body);cursor:pointer;transition:background .15s" onmouseover="this.style.background=getComputedStyle(document.documentElement).getPropertyValue('--offwhite')" onmouseout="this.style.background='transparent'">Wealth Management <span style="color:var(--mid)">→</span></div>
+            <div onclick="go('investing')" style="display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;font-size:.77rem;color:var(--body);cursor:pointer;transition:background .15s" onmouseover="this.style.background=getComputedStyle(document.documentElement).getPropertyValue('--offwhite')" onmouseout="this.style.background='transparent'">Investment Strategy <span style="color:var(--mid)">→</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv r2" style="background:var(--offwhite);padding:2.8rem">
+        <p style="font-family:var(--sans);font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:1.8rem">Send an Enquiry</p>
+        <form id="contactForm" onsubmit="submitForm(event)" style="display:flex;flex-direction:column;gap:1.1rem">
+          <div class="fgrid">
+            <div class="fg"><label for="fn">First Name</label><input type="text" id="fn" placeholder="James" required/></div>
+            <div class="fg"><label for="ln">Last Name</label><input type="text" id="ln" placeholder="Wilson" required/></div>
+          </div>
+          <div class="fgrid">
+            <div class="fg"><label for="em">Email</label><input type="email" id="em" placeholder="james@example.com" required/></div>
+            <div class="fg"><label for="ph">Phone</label><input type="tel" id="ph" placeholder="+61 4XX XXX XXX"/></div>
+          </div>
+          <div class="fg"><label for="sv">Area of Interest</label>
+            <select id="sv" required><option value="" disabled selected>Select a service…</option><option>Mortgage Broking</option><option>Private Lending</option><option>Wealth Management</option><option>Investment Strategy</option><option>General Enquiry</option></select>
+          </div>
+          <div class="fg"><label for="msg">Message</label><textarea id="msg" placeholder="Tell us briefly about your situation and what you are looking to achieve…"></textarea></div>
+          <button type="submit" class="btn btn-n" style="width:100%;border:none">Submit Enquiry</button>
+          <p class="disc">By submitting this form you consent to J.P. Bergman contacting you regarding your enquiry. Your details are held in strict confidence and will not be shared with third parties. J.P. Bergman holds the relevant Australian Financial Services Licence for the services provided.</p>
+        </form>
+        <div id="formOk" style="display:none;text-align:center;padding:3.5rem 1rem">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--navy);margin-bottom:.8rem">Thank you.</p>
+          <p style="font-size:.84rem;color:var(--mid);line-height:1.8">Your enquiry has been received. A member of our team will be in touch within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ip" style="min-height:360px">
+    <div class="ip-bg" style="background-image:url('https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1800&auto=format&fit=crop&q=80')"></div>
+    <div class="ip-ov"></div>
+    <div class="ip-c rv"><span class="lbl">Melbourne CBD</span><h2>Meet us in the city.</h2><p>We meet clients in person, by phone or via video conference — whichever is most convenient for you.</p></div>
+  </div>
+
+  <footer>
+    <div class="ft-main">
+      <div class="ft-brand"><span class="fbn">J.P. Bergman</span><p>A Melbourne-based financial services practice providing mortgage broking, private lending, wealth management and investment strategy to clients across Australia.</p></div>
+      <div class="fc"><h5>Services</h5><ul><li><span onclick="go('mortgages')">Mortgage Broking</span></li><li><span onclick="go('lending')">Private Lending</span></li><li><span onclick="go('wealth')">Wealth Management</span></li><li><span onclick="go('investing')">Investment Strategy</span></li></ul></div>
+      <div class="fc"><h5>Company</h5><ul><li><span onclick="go('about')">About Us</span></li><li><span onclick="go('contact')">Contact</span></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a>+61 (0) 000 000 000</a></li><li><a>Melbourne, Victoria</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>&copy; 2025 J.P. Bergman Pty Ltd.</p><div class="fl"><a>Privacy</a><a>FSG</a></div></div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════════════ -->
+<script>
+/* Page switching */
+function go(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  var pg = document.getElementById('pg-' + name);
+  if (pg) pg.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  // close mobile menu
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobNav').classList.remove('open');
+  document.body.style.overflow = '';
+  // trigger reveals on new page
+  setTimeout(initReveals, 50);
+  // trigger hero zoom
+  setTimeout(function(){
+    pg.querySelectorAll('.hero-bg').forEach(function(b){ b.classList.add('z'); });
+  }, 100);
+}
+
+/* Burger */
+document.getElementById('burger').addEventListener('click', function(){
+  this.classList.toggle('open');
+  var mob = document.getElementById('mobNav');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+});
+
+/* Reveal on scroll */
+function initReveals(){
+  var els = document.querySelector('.page.active').querySelectorAll('.rv');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); }});
+  }, {threshold:.08});
+  els.forEach(function(el){ obs.observe(el); });
+}
+
+/* Counter */
+function animCount(el){
+  var end = parseInt(el.dataset.count, 10);
+  var suf = el.textContent.replace(/[0-9]/g,'');
+  var t0 = performance.now();
+  var dur = 1500;
+  (function tick(now){
+    var p = Math.min((now-t0)/dur, 1);
+    var v = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(v * end) + (suf||'+');
+    if(p < 1) requestAnimationFrame(tick);
+    else el.textContent = end + (suf||'+');
+  })(t0);
+}
+var cObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ animCount(e.target); cObs.unobserve(e.target); }});
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){ cObs.observe(el); });
+
+/* Hero bg zoom on initial load */
+window.addEventListener('load', function(){
+  document.querySelectorAll('.page.active .hero-bg').forEach(function(b){ b.classList.add('z'); });
+});
+
+/* Contact form */
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formOk').style.display = 'block';
+}
+
+/* Init on load */
+initReveals();
+</script>
+</body>
+</html>
